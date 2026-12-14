@@ -4,6 +4,10 @@
 	(generator_version "10.0")
 	(uuid "f80b668c-03a7-4869-9870-f9b763350698")
 	(paper "A4")
+	(title_block
+		(title "Sensor_Distribution_Board")
+		(date "2026-12-14")
+	)
 	(lib_symbols
 		(symbol "Connector:Conn_01x02_Pin"
 			(pin_names
@@ -2070,6 +2074,105 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -2663,7 +2766,7 @@
 		)
 		(uuid "faef96fb-e299-4228-8571-2517eb08492d")
 	)
-	(text "CAN Tranciever "
+	(text "CAN connectors"
 		(exclude_from_sim no)
 		(at 105.41 108.204 0)
 		(effects
@@ -2682,6 +2785,16 @@
 			)
 		)
 		(uuid "37f011af-72ae-483a-a1ba-bf407c5e2b0e")
+	)
+	(text "Mounting Holes- M3\n"
+		(exclude_from_sim no)
+		(at 167.386 114.554 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "491cc6e8-c5c0-4ebf-9d13-cef6e8a15f13")
 	)
 	(text "PWR Rails "
 		(exclude_from_sim no)
@@ -3854,7 +3967,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "007101a5-44d4-4536-a930-027bcfc12fb1")
-		(property "Reference" "#PWR032"
+		(property "Reference" "#PWR026"
 			(at 160.02 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3915,7 +4028,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR032")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -3933,7 +4046,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "051c41e9-14ab-4fa4-a6f8-13557ee5d94f")
-		(property "Reference" "R4"
+		(property "Reference" "R8"
 			(at 232.41 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3955,7 +4068,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 229.87 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -3997,7 +4110,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R4")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -4014,7 +4127,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "05f5b8d2-7f7b-46ef-a830-d30bb5fb6d1b")
-		(property "Reference" "#PWR15"
+		(property "Reference" "#PWR04"
 			(at 36.83 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -4075,7 +4188,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR15")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -4115,7 +4228,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 125.4252 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4174,7 +4287,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09c2370a-9908-4d34-a7dd-eb1555b9db56")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR012"
 			(at 81.28 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -4235,7 +4348,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR05")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -4252,7 +4365,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0b1fa13d-9599-4184-b8eb-47b6fc0df457")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR018"
 			(at 113.03 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -4313,7 +4426,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR08")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -4331,7 +4444,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "0b6c9589-79ce-4bb7-94d5-ca4c20d7f133")
-		(property "Reference" "R2"
+		(property "Reference" "R6"
 			(at 214.63 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4353,7 +4466,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 212.09 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -4395,7 +4508,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R2")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -4412,7 +4525,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "17b7c437-5be0-4efb-adcb-780e69934533")
-		(property "Reference" "3V3"
+		(property "Reference" "3V_OUT1"
 			(at 138.176 86.36 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4422,8 +4535,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM02B-GHS-TB"
 			(at 133.35 95.25 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4474,7 +4588,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "3V3")
+					(reference "3V_OUT1")
 					(unit 1)
 				)
 			)
@@ -4491,7 +4605,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "19b61029-96b8-42c6-a7be-0d5d055f8358")
-		(property "Reference" "5V"
+		(property "Reference" "5V_OUT1"
 			(at 105.918 87.122 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4501,8 +4615,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM02B-GHS-TB"
 			(at 100.33 95.25 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4553,7 +4668,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "5V")
+					(reference "5V_OUT1")
 					(unit 1)
 				)
 			)
@@ -4570,7 +4685,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1e82fcd3-6d96-43c1-9102-3329c008f8ba")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR09"
 			(at 58.42 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4631,7 +4746,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR03")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -4648,7 +4763,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "20a0e863-8d63-41a3-837a-b5f9a164ac74")
-		(property "Reference" "#PWR14"
+		(property "Reference" "#PWR03"
 			(at 46.99 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -4709,7 +4824,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR14")
+					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -4726,7 +4841,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2496a126-6f30-4e7d-a2b2-5def90c62ea1")
-		(property "Reference" "#PWR11"
+		(property "Reference" "#PWR028"
 			(at 195.58 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4787,7 +4902,84 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR11")
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 172.72 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "24adfdfc-754e-4a89-a37b-1a68e2b9b634")
+		(property "Reference" "H2"
+			(at 175.26 120.6499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 175.6627 121.9199 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 172.72 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 172.72 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SDB"
+				(path "/f80b668c-03a7-4869-9870-f9b763350698"
+					(reference "H2")
 					(unit 1)
 				)
 			)
@@ -4827,7 +5019,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 			(at 160.9852 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4886,7 +5078,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "296c60ce-5c16-43d8-9746-9d61bf5047ea")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR016"
 			(at 110.49 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -4947,7 +5139,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR029")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -4964,7 +5156,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "29767a6b-2fc3-4227-bf4f-a08293355043")
-		(property "Reference" "#PWR23"
+		(property "Reference" "#PWR06"
 			(at 55.88 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5024,7 +5216,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR23")
+					(reference "#PWR06")
 					(unit 1)
 				)
 			)
@@ -5041,7 +5233,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "381b9ab0-5d80-4134-9141-efd27a9cd847")
-		(property "Reference" "#PWR22"
+		(property "Reference" "#PWR02"
 			(at 38.1 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -5101,7 +5293,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR22")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -5118,7 +5310,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3cb2be1a-6bde-429c-ae68-be1b661a30d0")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR08"
 			(at 68.58 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -5179,7 +5371,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR02")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -5196,7 +5388,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "405b33f7-3a3d-4d7d-be77-2eb2f342946e")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR07"
 			(at 58.42 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -5257,7 +5449,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR01")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -5274,7 +5466,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "43001aeb-7331-40f2-a42f-730de3b68634")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR019"
 			(at 113.03 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -5335,7 +5527,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR09")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -5352,7 +5544,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4714fa14-1197-4f6b-91b2-eac289973530")
-		(property "Reference" "#PWR030"
+		(property "Reference" "#PWR024"
 			(at 146.05 59.69 0)
 			(hide yes)
 			(show_name no)
@@ -5413,7 +5605,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR030")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -5430,7 +5622,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4b11b055-7f9a-4f44-be5e-aa79bc6eda52")
-		(property "Reference" "#PWR031"
+		(property "Reference" "#PWR021"
 			(at 124.46 69.85 0)
 			(hide yes)
 			(show_name no)
@@ -5491,7 +5683,84 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR031")
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 172.72 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4dddcdfb-b580-47e2-a48a-ac66b50df0f6")
+		(property "Reference" "H4"
+			(at 175.4237 126.9999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 175.4237 128.2699 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 172.72 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SDB"
+				(path "/f80b668c-03a7-4869-9870-f9b763350698"
+					(reference "H4")
 					(unit 1)
 				)
 			)
@@ -5509,7 +5778,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "51be17a4-a565-4c74-9843-31b66fedc13b")
-		(property "Reference" "R6"
+		(property "Reference" "R4"
 			(at 148.59 57.1499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5531,7 +5800,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 146.05 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -5573,7 +5842,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R6")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -5590,7 +5859,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "54988832-49da-4f62-ab8f-198ad8f86f3e")
-		(property "Reference" "IMU"
+		(property "Reference" "IMU1"
 			(at 39.116 116.078 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5600,8 +5869,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM04B-GHS-TB"
 			(at 33.02 130.81 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5658,7 +5928,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "IMU")
+					(reference "IMU1")
 					(unit 1)
 				)
 			)
@@ -5675,7 +5945,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "55fa975e-7539-473b-892b-990a251f0bbf")
-		(property "Reference" "#PWR034"
+		(property "Reference" "#PWR05"
 			(at 46.99 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5736,7 +6006,84 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR034")
+					(reference "#PWR05")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 162.56 127 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "563141e8-e876-4136-bc8c-56e941237afa")
+		(property "Reference" "H3"
+			(at 165.1 126.9999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 165.1 128.2699 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 162.56 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 162.56 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SDB"
+				(path "/f80b668c-03a7-4869-9870-f9b763350698"
+					(reference "H3")
 					(unit 1)
 				)
 			)
@@ -5753,7 +6100,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "56f4e80e-f0ed-4224-a214-638dddaf6dcf")
-		(property "Reference" "#PWR027"
+		(property "Reference" "#PWR031"
 			(at 220.98 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -5814,7 +6161,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR027")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -5898,6 +6245,83 @@
 		)
 	)
 	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 162.56 120.65 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5d6ac0aa-1d99-4cb0-bb1a-bac2f47f504c")
+		(property "Reference" "H1"
+			(at 165.1 120.6499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 165.1 121.9199 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_3.2mm_M3"
+			(at 162.56 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 162.56 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 162.56 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "SDB"
+				(path "/f80b668c-03a7-4869-9870-f9b763350698"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_01x02_Pin")
 		(at 139.7 38.1 0)
 		(unit 1)
@@ -5918,8 +6342,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM02B-GHS-TB"
 			(at 139.7 43.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5988,7 +6413,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "6b010bfe-f116-4625-a427-5823072a2cc8")
-		(property "Reference" "R8"
+		(property "Reference" "R2"
 			(at 49.53 142.2399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6010,7 +6435,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 46.99 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6052,7 +6477,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R8")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -6146,7 +6571,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6df8b733-cec7-49df-affa-871d1ef6d91b")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR030"
 			(at 212.09 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -6207,7 +6632,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR026")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -6225,7 +6650,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7230decb-a1e6-45e0-b9ca-387e2644ac8f")
-		(property "Reference" "R7"
+		(property "Reference" "R1"
 			(at 38.1 142.2399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6247,7 +6672,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 35.56 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -6289,7 +6714,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R7")
+					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -6306,7 +6731,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "768dfd6c-77d4-4a13-9e0a-7f8044cd65e8")
-		(property "Reference" "#PWR16"
+		(property "Reference" "#PWR020"
 			(at 125.73 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -6367,7 +6792,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR16")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -6384,7 +6809,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "775487fc-35fd-4ca5-be39-3111a18c032f")
-		(property "Reference" "SPI_RIGHT"
+		(property "Reference" "SPI_RIGHT1"
 			(at 237.236 32.512 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6394,8 +6819,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM07B-GHS-TB"
 			(at 228.6 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6461,7 +6887,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "SPI_RIGHT")
+					(reference "SPI_RIGHT1")
 					(unit 1)
 				)
 			)
@@ -6478,7 +6904,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7a58774b-1f29-4922-9dd8-64f41fb7cbfc")
-		(property "Reference" "#PWR20"
+		(property "Reference" "#PWR022"
 			(at 147.32 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -6539,7 +6965,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR20")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -6556,7 +6982,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7f482298-3b64-4fc8-b078-bded72144f30")
-		(property "Reference" "#PWR10"
+		(property "Reference" "#PWR027"
 			(at 205.74 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -6617,7 +7043,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR10")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -6634,7 +7060,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "866f9e69-ac6c-41cb-8648-3042fbd97472")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR013"
 			(at 81.28 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -6695,7 +7121,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR06")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -6712,7 +7138,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "86b333ad-4191-4b53-96ab-f552d76ea10a")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR017"
 			(at 123.19 115.57 0)
 			(hide yes)
 			(show_name no)
@@ -6773,7 +7199,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR07")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -6790,7 +7216,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8f6ae3f2-921e-4d98-acf1-735c0e10b11c")
-		(property "Reference" "#PWR033"
+		(property "Reference" "#PWR01"
 			(at 35.56 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -6851,7 +7277,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR033")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -6868,7 +7294,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "94d0b328-460a-4e1d-862f-78fd5d7ae39c")
-		(property "Reference" "#PWR17"
+		(property "Reference" "#PWR025"
 			(at 153.67 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -6929,7 +7355,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR17")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -6956,8 +7382,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM02B-GHS-TB"
 			(at 111.76 43.18 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7025,7 +7452,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a57666c2-39b0-46eb-9d8b-5a8bed3b6952")
-		(property "Reference" "#PWR13"
+		(property "Reference" "#PWR034"
 			(at 232.41 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -7086,7 +7513,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR13")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -7103,7 +7530,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ad62656a-8bc6-4d25-9892-18b902efb732")
-		(property "Reference" "#PWR025"
+		(property "Reference" "#PWR029"
 			(at 203.2 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -7164,7 +7591,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR025")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -7181,7 +7608,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b67cebf1-4050-4c5a-9ade-82a5f6a082d4")
-		(property "Reference" "#PWR18"
+		(property "Reference" "#PWR014"
 			(at 114.3 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -7242,7 +7669,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR18")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -7269,8 +7696,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM05B-GHS-TB"
 			(at 77.47 129.54 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7348,7 +7776,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "bc2a72eb-a8eb-4e48-814c-715d4fc62d84")
-		(property "Reference" "R5"
+		(property "Reference" "R3"
 			(at 113.03 57.1499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7370,7 +7798,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 110.49 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7412,7 +7840,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R5")
+					(reference "R3")
 					(unit 1)
 				)
 			)
@@ -7439,8 +7867,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM05B-GHS-TB"
 			(at 109.22 128.27 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7517,7 +7946,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c3fe4a64-d29c-4d1e-8b05-7a7e95fb808a")
-		(property "Reference" "#PWR04"
+		(property "Reference" "#PWR011"
 			(at 91.44 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -7578,7 +8007,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR04")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -7595,7 +8024,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cacece85-9344-454f-b996-6d16bcfadcd6")
-		(property "Reference" "#PWR028"
+		(property "Reference" "#PWR032"
 			(at 229.87 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -7656,7 +8085,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR028")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -7673,7 +8102,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d71331e4-9c3a-4009-b303-fc464aa382cd")
-		(property "Reference" "#PWR19"
+		(property "Reference" "#PWR015"
 			(at 104.14 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -7734,7 +8163,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR19")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -7838,7 +8267,7 @@
 				)
 			)
 		)
-		(property "Value" "STM32"
+		(property "Value" "S18B-PUDSS-1"
 			(at 53.34 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -7956,7 +8385,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db988862-e63f-45f3-bea1-cc8375a4e05b")
-		(property "Reference" "SPI_LEFT"
+		(property "Reference" "SPI_LEFT1"
 			(at 198.628 33.274 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7966,8 +8395,9 @@
 				)
 			)
 		)
-		(property "Value" ""
+		(property "Value" "SM07B-GHS-TB"
 			(at 191.77 54.61 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8033,7 +8463,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "SPI_LEFT")
+					(reference "SPI_LEFT1")
 					(unit 1)
 				)
 			)
@@ -8051,7 +8481,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "ded88362-5976-4fae-9256-fb621bbdde81")
-		(property "Reference" "R3"
+		(property "Reference" "R7"
 			(at 223.52 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8073,7 +8503,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 220.98 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8115,7 +8545,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R3")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -8132,7 +8562,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dfe1cddc-0cc9-484c-8673-c9e0379471a1")
-		(property "Reference" "#PWR12"
+		(property "Reference" "#PWR033"
 			(at 242.57 36.83 0)
 			(hide yes)
 			(show_name no)
@@ -8193,7 +8623,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR12")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -8210,7 +8640,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e635f4e5-0b96-4ac8-bc34-ac77d972d4e9")
-		(property "Reference" "#PWR21"
+		(property "Reference" "#PWR023"
 			(at 137.16 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -8271,7 +8701,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR21")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -8288,7 +8718,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ea81fc5d-7c23-41e2-93f3-b6704a1e4898")
-		(property "Reference" "#PWR24"
+		(property "Reference" "#PWR010"
 			(at 73.66 87.63 0)
 			(hide yes)
 			(show_name no)
@@ -8348,7 +8778,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "#PWR24")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -8366,7 +8796,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f82ec6b4-d21b-4206-915e-a058c862a1c9")
-		(property "Reference" "R1"
+		(property "Reference" "R5"
 			(at 205.74 71.1199 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8388,7 +8818,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 			(at 203.2 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8430,7 +8860,7 @@
 		(instances
 			(project "SDB"
 				(path "/f80b668c-03a7-4869-9870-f9b763350698"
-					(reference "R1")
+					(reference "R5")
 					(unit 1)
 				)
 			)

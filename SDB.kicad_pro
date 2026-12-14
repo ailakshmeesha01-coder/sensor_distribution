@@ -665,7 +665,7 @@
         "uuid": "f80b668c-03a7-4869-9870-f9b763350698"
       }
     ],
-    "used_designators": "#PWR1-3,#PWR25-34",
+    "used_designators": "#FLG1-3,#PWR1-34,3V1,3V_OUT1,5V1,5V_OUT1,C1-2,CAN_1-2,FOOT_1-2,IMU1,R1-8,SPI_LEFT1,SPI_RIGHT1,STM1",
     "variants": []
   },
   "sheets": [
