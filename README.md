@@ -1,107 +1,162 @@
-# sensor_distribution
+# Sensor Distribution Board (SDB)
 
-## Schematic review (14 Dec 2026)
+The SDB sits between the Nucleo-H7S3L8 and the sensors on the robot. Three cables come in from the Nucleo, and the board splits them out to the leg encoders, the IMU, the CAN transceivers and the foot switches.
 
-### Verdict
+There is no chip on it, only connectors, resistors and two capacitors. If something doesn't work, check the cable first.
 
-The schematic is a clean passive breakout and every signal goes where the firmware expects it. All 43 labels connect, nothing is shorted, and each STM32 pin in the firmware has a matching wire. The encoder supply (S1) and the CAN transceiver supply (S2) are confirmed correct. One real fix and one rename remain before layout:
+- **Board:** 81.5 × 37.25 mm, 2 layers, 1 oz copper, four M3 holes
+- **Connectors:** JST GH, 1.25 mm, all side entry
+- **Designed in:** KiCad 10 (open `SDB.kicad_pro`)
+- **Firmware:** [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss), pins listed in `docs/PINOUT.md`
 
-1. **IMU net names (S4):** the IMU runs over UART with PS1 strapped at the sensor. Only the net names (SCL/SDA) and the I2C pull-ups R1/R2 need to change.
-2. **CAN connector pin order (S15):** CAN\_1/CAN\_2 and the transceiver board's J2 have the same five signals in a different order. A straight cable puts 5 V on the transceiver's RX output and shorts the STM32's TX to ground.
+## Where everything is
 
-### What was checked
+Looking at the top of the board:
 
-The review covers `SDB.kicad_sch` at commit `4591049`. `SDB.kicad_pcb` is still empty, so there is no layout to review yet.
+```
+        STM32-8P-2    STM32-8P-1    FOOT_2  FOOT_1    STM32-8P-3
+      +----------------------------------------------------------+
+CAN_1 |                                                          | SPI_RIGHT1
+      |                                                          |
+CAN_2 |                                                          | 3V_OUT1
+      +----------------------------------------------------------+
+          CAN_3     CAN_4      IMU1      5V_OUT1     SPI_LEFT1
+```
 
-- **Firmware it must match:** [stm32\_zeuss](https://github.com/vismay5559/stm32_zeuss) at `d72e578`. The sources were `docs/PINOUT.md`, `nexus_first.ioc` (pin configuration), `enc_as5047p.c`, `contact.c` and `act_odrive.c`.
-- **Method:** the netlist was extracted from the schematic file by script, because KiCad was not available. It has 24 parts and 18 nets, all 43 labels connect, and there are no single-use labels. The three PWR\_FLAGs are in place. KiCad's ERC was not run; run it and fix anything it reports.
-- **Also checked:** the `can_nexus` ISO1042B transceiver board, from its Gerbers (S15).
-- **Not covered:** the encoder harnesses and the IMU breakout wiring, which are not in this repo.
+## Connector map
 
-### Connector map
+### From the Nucleo
 
-Every pin of the 18-pin `STM32` connector (JST PUD, S18B-PUDSS-1) has a firmware pin to go to. The STM32 pins and Nucleo headers come from `docs/PINOUT.md` and `nexus_first.ioc`. Which leg each line serves is assumed from the numbering, because the schematic does not say left or right (see S5).
+Three 8-pin connectors, SM08B-GHS-TB. CN numbers are the Nucleo headers.
 
-| PUD pin | SDB net | STM32 pin and function | Nucleo header | On the SDB, goes to |
+**STM32-8P-1: power, IMU and foot switches**
+
+| Pin | Net | STM32 pin | Nucleo header | Goes to |
 | --- | --- | --- | --- | --- |
-| 1 | RX2 | PB5, FDCAN2\_RX (bus 1, right leg) | CN7-14 | CAN\_2 pin 5 |
-| 2 | +3V3 | 3V3 rail | CN8-7 | all 3V3 loads |
-| 3 | TX2 | PB6, FDCAN2\_TX (bus 1, right leg) | CN12-17, **morpho only** | CAN\_2 pin 4 |
-| 4 | GPIO2 | PE4, R\_TOE (right foot) | CN11-48 | FOOT\_2 pin 2 |
-| 5 | SDA | PD6, USART2\_RX (BNO085's TX) | CN9-4 | IMU1 pin 4 |
-| 6 | SCL | PD5, USART2\_TX (BNO085's RX) | CN9-6 | IMU1 pin 3 |
-| 7 | CS4 | PF5, enc\_cs\_r\_knee | CN7-20 | SPI\_RIGHT1 pin 7 |
-| 8 | CS3 | PD14, enc\_cs\_r\_hip | CN7-16 | SPI\_RIGHT1 pin 6 |
-| 9 | CS2 | PD15, enc\_cs\_l\_knee | CN7-18 | SPI\_LEFT1 pin 7 |
-| 10 | CS1 | PF1, enc\_cs\_l\_hip | CN9-19 | SPI\_LEFT1 pin 6 |
-| 11 | MISO | PB4, SPI1\_MISO | CN7-19 | both SPI connectors, pin 5 |
-| 12 | MOSI | PD7, SPI1\_MOSI | CN9-2 | both SPI connectors, pin 4 |
-| 13 | CLK | PB3, SPI1\_SCK | CN7-15 | both SPI connectors, pin 3 |
-| 14 | GND | GND | CN8-11 | every GND |
-| 15 | GPIO1 | PE2, L\_TOE (left foot) | CN11-46 | FOOT\_1 pin 2 |
-| 16 | RX1 | PB8, FDCAN1\_RX (bus 0, left leg) | CN7-2 | CAN\_1 pin 5 |
-| 17 | TX1 | PD1, FDCAN1\_TX (bus 0, left leg) | CN9-27 | CAN\_1 pin 4 |
-| 18 | +5V | 5V rail (USB eFuse) | CN8-9 | CAN\_1/CAN\_2 pin 3, 5V\_OUT1 |
+| 1 | +5V | 5V rail | CN8-9 | pin 3 on all CAN connectors, 5V_OUT1 pin 2 |
+| 2 | GPIO2 | PE4, right foot | CN11-48 | FOOT_2 pin 2 |
+| 3 | GPIO1 | PE2, left foot | CN11-46 | FOOT_1 pin 2 |
+| 4 | SCL | PD5, USART2_TX | CN9-6 | IMU1 pin 4 |
+| 5 | SDA | PD6, USART2_RX | CN9-4 | IMU1 pin 3 |
+| 6 | RST | PE3, IMU reset | CN11-47 | IMU1 pin 2 |
+| 7 | +3V3 | 3V3 rail | CN8-7 | everything on 3.3 V |
+| 8 | GND | GND | CN8-11 or CN8-13 | ground |
 
-The outgoing connectors are all JST GH (1.25 mm):
+**STM32-8P-2: CAN**
 
-- **CAN\_1, CAN\_2 (5 pins):** GND, 3V3, 5V, TX, RX.
-- **IMU1 (4 pins):** GND, 3V3, SCL, SDA. R1/R2 (4.7k) pull SCL and SDA up to 3V3.
-- **SPI\_LEFT1, SPI\_RIGHT1 (7 pins):** GND, 3V3, CLK, MOSI, MISO, CS hip, CS knee. R5–R8 (10k) pull each CS up to 3V3.
-- **FOOT\_1, FOOT\_2 (2 pins):** GND, switch input. R3/R4 (10k) pull up to 3V3 and C1/C2 (100 nF) filter to GND.
-- **3V\_OUT1, 5V\_OUT1 (2 pins):** GND and the rail.
+| Pin | Net | STM32 pin | Nucleo header | Goes to |
+| --- | --- | --- | --- | --- |
+| 1 | TX4 | not assigned | | CAN_4 pin 2 |
+| 2 | RX4 | not assigned | | CAN_4 pin 1 |
+| 3 | TX3 | not assigned | | CAN_3 pin 2 |
+| 4 | RX3 | not assigned | | CAN_3 pin 1 |
+| 5 | TX2 | PB6, FDCAN2_TX | CN12-17 | CAN_2 pin 2 |
+| 6 | RX2 | PB5, FDCAN2_RX | CN7-14 | CAN_2 pin 1 |
+| 7 | TX1 | PD1, FDCAN1_TX | CN9-27 | CAN_1 pin 2 |
+| 8 | RX1 | PB8, FDCAN1_RX | CN7-2 | CAN_1 pin 1 |
 
-PB6 reaches the Nucleo only through the ST morpho header CN12, which is not fitted from the factory. Solder CN12 before making the harness.
+**STM32-8P-3: encoders**
 
-### Must fix before layout
+| Pin | Net | STM32 pin | Nucleo header | Goes to |
+| --- | --- | --- | --- | --- |
+| 1 | CS4 | PF5, right knee | CN7-20 | SPI_RIGHT1 pin 7 |
+| 2 | CS3 | PD14, right hip | CN7-16 | SPI_RIGHT1 pin 6 |
+| 3 | MISO | PB4, SPI1_MISO | CN7-19 | pin 5 on both SPI connectors |
+| 4 | MOSI | PD7, SPI1_MOSI | CN9-2 | pin 4 on both SPI connectors |
+| 5 | CLK | PB3, SPI1_SCK | CN7-15 | pin 3 on both SPI connectors |
+| 6 | GND | GND | CN8-11 or CN8-13 | ground |
+| 7 | CS2 | PD15, left knee | CN7-18 | SPI_LEFT1 pin 2 |
+| 8 | CS1 | PF1, left hip | CN9-19 | SPI_LEFT1 pin 1 |
 
-- [x] **S1: encoder supply, closed.**
-  The four AS5047P adapters run in 3.3 V mode, so +3V3 on SPI\_LEFT1 and SPI\_RIGHT1 is correct. One follow-up in the firmware repo: `docs/PINOUT.md` still describes the factory 5 V mode. Update it so the next harness isn't wired for 5 V.
-- [x] **S2: CAN transceiver supply, closed.**
-  Each ISO1042B board has its own isolated supply, so sending +3V3 and +5V on CAN\_1 and CAN\_2 is correct. On the bench, check the Nucleo's 5 V budget with both transceiver boards powered: it is a USB-limited eFuse rail, and LD9 must stay green.
-- [ ] **S4: name the IMU lines for UART.**
-  The IMU needs four lines: 3V3, GND, RX and TX. PS1 is strapped to 3V3 on the breakout, so the 4-pin IMU1 connector is enough. Two small changes remain:
-  1. Rename SCL to `IMU_RX` (pin 3, the sensor's RX, driven by PD5) and SDA to `IMU_TX` (pin 4, the sensor's TX, read by PD6).
-  2. Mark R1/R2 DNP. The 4.7k pull-ups do no harm on UART, but they suggest an I2C bus.
+CN11 and CN12 are the ST morpho headers. The Nucleo ships without them, so a new Nucleo needs them soldered on before PB6, PE2, PE3 and PE4 can be used.
 
-  If the cable plugs into the breakout's STEMMA QT socket, that socket is a JST SH (1.0 mm), not GH. Its pin order is GND, V+, SDA, SCL, so pins 3 and 4 must cross in the cable.
-- [ ] **S15: the CAN connectors don't match the transceiver board's pin order.**
-  The transceiver board (`can_nexus`, read from its Gerbers) has J2 as a 5-pin 2.54 mm header: 1 3V3, 2 TX (into the ISO1042's TXD), 3 RX (from RXD), 4 GND, 5 5V. CAN\_1 and CAN\_2 on the SDB are 1 GND, 2 3V3, 3 5V, 4 TX, 5 RX. With a straight cable, 5 V lands on the transceiver's RX output and the STM32's TX pin is shorted to GND.
+### To the sensors
 
-  Reorder CAN\_1 and CAN\_2 to match J2: 1 3V3, 2 TX, 3 RX, 4 GND, 5 5V. Every cable is then a straight GH-to-2.54 mm lead, and nobody has to remember a crossover. The rest of the transceiver board is right: an isolated DC-DC (PS1) makes VCC2, GND2 is kept separate, and the CAN ESD diode returns to GND2.
+| Connector | Plugs into | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| CAN_1 | left leg transceiver | RX | TX | +5V | +3V3 | GND | | |
+| CAN_2 | right leg transceiver | RX | TX | +5V | +3V3 | GND | | |
+| CAN_3 | nothing yet | RX | TX | +5V | +3V3 | GND | | |
+| CAN_4 | nothing yet | RX | TX | +5V | +3V3 | GND | | |
+| IMU1 | BNO085 | GND | RST | SDA | SCL | +3V3 | | |
+| SPI_LEFT1 | left leg encoders | CS1 hip | CS2 knee | CLK | MOSI | MISO | +3V3 | GND |
+| SPI_RIGHT1 | right leg encoders | GND | +3V3 | CLK | MOSI | MISO | CS3 hip | CS4 knee |
+| FOOT_1 | left foot switch | GND | switch | | | | | |
+| FOOT_2 | right foot switch | GND | switch | | | | | |
+| 3V_OUT1 | spare 3.3 V | GND | +3V3 | | | | | |
+| 5V_OUT1 | spare 5 V | GND | +5V | | | | | |
 
-### Should fix
+SPI_LEFT1 runs in the opposite order to SPI_RIGHT1: CS first, power last. That is on purpose, to make the routing easier. It also means the left and right encoder cables are two different cables.
 
-- [ ] **S3: the 18-pin cable has only one ground. Test before adding wires.**
-  Pin 14 is the only GND for 13 signals and all the 3V3 and 5V load current. This is a risk, not a confirmed fault: on a short Nucleo-to-SDB run, one ground can be enough. Test first: drive the motors and watch the encoder parity error counters and the IMU and CAN error counts.
+## Making the cables
 
-  If they stay at zero, keep the harness. Make pin 14 the thickest wire in the bundle and strain-relieve it, because if it breaks every line loses its reference at once. If errors appear, move to a 22-pin PUD (S22B-PUDSS-1) with a GND beside CLK and MISO, the UART pair and each CAN pair. The Nucleo has spare GND pins for them (CN8-13, CN11-8/19/20/22).
-- [ ] **S5: name everything by leg.** CAN\_1/CAN\_2, FOOT\_1/FOOT\_2, GPIO1/GPIO2 and CS1–CS4 don't say which leg they serve. In the firmware, bus 0 is the left leg, and the spring order is left hip, left knee, right hip, right knee. A swapped leg gives no error at all: the data just comes from the wrong joint. Rename the nets to match the firmware (`CAN_L_TX`, `FOOT_L`, `CS_L_HIP`, `CS_L_KNEE`, `CS_R_HIP`, `CS_R_KNEE`, and so on) and print L/R on the silkscreen at each connector.
-- [ ] **S6: decouple the rails.** The board has no capacitor on +3V3 or +5V; C1/C2 belong to the foot switches. Add 10 µF + 100 nF on each rail at the STM32 connector, and 100 nF at each outgoing connector (SPI, IMU, CAN). The 100 nF at each encoder, which `PINOUT.md` asks for, still goes at the leg end.
-- [ ] **S7: protect the lines that leave the board.** The encoder leads (0.5 m, foil-shielded) and the foot switch wires (0.7 m, twisted) run beside the motor cables, and nothing protects the STM32 pins on them. Add a low-capacitance TVS array at each SPI connector (5 signal lines each), and a 1 kΩ series resistor between each foot switch's RC node and its STM32 pin.
-- [ ] **S8: series resistors on the SPI drive lines.** CLK and MOSI fan out from one STM32 pin into two 0.5 m legs. At 6.25 MHz, reflections on that split can double-clock the encoders. Fit 33 Ω in series on CLK and MOSI at the SDB (0 Ω is fine to start, but leave the footprint). If the parity error counters climb, these are the first values to tune, before lowering the SPI clock.
-- [ ] **S9: room for later.** If the cable grows to 22 pins (S3), use the spare pins for the BNO085's INT and RST. RST allows a mode change without a power cycle, and INT allows faster reads later.
-- [x] **S16: encoder cable shields, closed.**
-  The foil is tied to the encoder's GND at the encoder end only, which is a valid single-point ground. Keep it unconnected at the SDB end, so ground current can't flow along the foil, and keep it clear of the signal pins at the connector.
+**CAN.** The transceiver board (`can_nexus`) has its pins in a different order, so the cable has to cross over:
 
-### Housekeeping
+| Signal | SDB pin | Transceiver J2 pin |
+| --- | --- | --- |
+| RX | 1 | 3 |
+| TX | 2 | 2 |
+| +5V | 3 | 5 |
+| +3V3 | 4 | 1 |
+| GND | 5 | 4 |
 
-- [ ] **S10:** no part has an MPN. Add them for the connectors, resistors and capacitors before making the BOM.
-- [ ] **S11:** use `J1`–`J10` as references and move the names (CAN\_1, SPI\_LEFT1…) into the values or onto the silkscreen. KiCad, the BOM and the assembly house all expect a letter prefix.
-- [ ] **S12:** 3V\_OUT1 and 5V\_OUT1 are spare outputs for future loads. Label each with its rail on the silkscreen, and keep anything plugged in within the Nucleo's rail budget (5 V is the USB-limited eFuse rail).
-- [ ] **S13:** decide whether the M3 holes H1–H4 are tied to GND or left isolated, and say so in the schematic.
-- [ ] **S14:** run KiCad's ERC and fix what it reports before starting the PCB.
+**IMU.** The nets are called SCL and SDA, but the BNO085 runs on UART here, with PS1 tied to 3V3 on the breakout. SCL goes to the sensor's RX and SDA to its TX. Wire it by name, not by pin number. The breakout's STEMMA QT socket is JST SH (1.0 mm), not GH, and RST needs a separate wire.
 
-**Already right:** the 10k pull-ups on all four chip selects keep the encoders deselected while the STM32 resets. The foot switch filter (10k + 100 nF, τ ≈ 1 ms) reports contact at once and lift-off about 1 ms late, well inside the firmware's 8 ms lift-off confirmation. The CAN TX/RX directions match the STM32 side. JST GH and PUD are good choices for a robot harness.
+**Encoders.** About 0.5 m, wrapped in foil. Ground the foil at the encoder end only. Leave it unconnected at the SDB and keep it clear of the pins. The encoders run from 3.3 V, and each one needs its 100 nF at the leg end.
 
-### System facts confirmed by the robot lead (14 Dec)
+**Foot switches.** 0.7 m twisted pair, with the switch between the two pins.
 
-The SDB is a pass-through: the wires are already soldered to the Nucleo, and the board takes them in and feeds the sensors.
+## First power-up
 
-- **Encoders:** the AS5047P adapters run in 3.3 V mode (S1 closed).
-- **CAN transceivers:** each has an isolated DC-DC for VCC2 (S2 closed). Its J2 pinout came from the Gerbers (S15).
-- **CAN termination:** handled on the transceiver boards and the ODrives.
-- **IMU:** runs over UART, with PS1 strapped to 3V3 at the sensor. It needs only 3V3, GND, RX and TX (S4).
-- **Nucleo harness:** all wires are already soldered to the Nucleo, including PB6.
-- **Leads:** the foot switch wires are 0.7 m and twisted. The encoder SPI leads are about 0.5 m and wrapped in aluminium foil, grounded at the encoder end (S16 closed).
-- **3V\_OUT1 and 5V\_OUT1:** spares, in case something needs power later (S12).
+1. With nothing plugged in, use a multimeter to check for shorts: +5V to GND, +3V3 to GND, and +5V to +3V3. 3V_OUT1 and 5V_OUT1 are the easiest places to probe.
+2. Plug in the three Nucleo cables, no sensors yet. Power up and measure 5 V on 5V_OUT1 and 3.3 V on 3V_OUT1.
+3. Switch off, connect the IMU, power up and check that it talks.
+4. Do the same with the encoders, then the foot switches, then CAN. One at a time, with the power off while plugging in.
+5. Keep an eye on LD9 on the Nucleo. The 5 V rail is USB limited, and LD9 has to stay green.
+
+## Must fix
+
+Sort these out before plugging in any sensors.
+
+- [ ] **Cross the CAN cables (S15).** A straight cable puts 5 V on the transceiver's RX output. Use the table above and buzz out every cable before it goes near the board.
+- [ ] **Label the cables that can be mixed up (S17).** Anything with the same pin count fits. These are the bad ones:
+  - STM32-8P-1 cable in the STM32-8P-3 socket: 5 V on an encoder chip select.
+  - IMU cable in a CAN socket: 5 V on the IMU's TX.
+  - Left and right encoder cables swapped: the encoders get their supply pins on the chip select lines.
+  - Foot switch in 3V_OUT1 or 5V_OUT1: the rail shorts to ground on every step.
+
+  Tag both ends of every cable, and use a different colour for each of the three STM32 cables.
+- [ ] **Decide what CAN_3 and CAN_4 are for (S18).** The STM32H7S3 has two CAN controllers and both are taken, so nothing drives these two. Either keep them as spares, or drop them and use their four pins on STM32-8P-2 for ground.
+
+## Should fix
+
+None of these stop you from using the board, but they will save time later.
+
+- [ ] **Mark left and right on the board (S5).** Swap two legs and nothing complains, you just get good-looking data from the wrong joint. An L or R on the silkscreen next to CAN, FOOT and SPI would stop that.
+- [ ] **Add 33 Ω on CLK and MOSI (S8).** Both lines split into two 0.5 m cables and run at 6.25 MHz, so ringing can clock an encoder twice. There is no footprint for the resistors yet. If the encoder parity errors climb, look here first, or lower the SPI clock.
+- [ ] **Protect the long wires (S7).** The encoder and foot cables run next to the motor cables and go straight to the STM32. A TVS array on each SPI connector and 1 kΩ in series with each foot switch line would cover it.
+- [ ] **Clean up the IMU names (S4).** Rename SCL to `IMU_RX` and SDA to `IMU_TX`. R1 and R2 are I2C pull-ups and can be left off, UART doesn't need them.
+- [ ] **Turn on the IMU reset in firmware (S9).** The wire is there, but `IMU_USE_RST_PIN` is still 0. Set it to 1, with PE3 as open drain.
+
+## Housekeeping
+
+- [ ] **S10:** add part numbers for the resistors and capacitors. The connectors have theirs.
+- [ ] **S12:** anything on 3V_OUT1 or 5V_OUT1 runs off the Nucleo's supply. Check the load before using them.
+
+## Parts on the board
+
+| Part | Value | What it does |
+| --- | --- | --- |
+| R1, R2 | 4.7k | pull-ups on SCL and SDA |
+| R3, R4 | 10k | foot switch pull-ups |
+| C1, C2 | 100 nF | foot switch filters, about 1 ms with the 10k |
+| R5 to R8 | 10k | hold CS1 to CS4 high while the STM32 resets |
+| H1 to H4 | M3 | mounting holes, not connected to ground |
+
+## Why it is built this way
+
+- **Three 8-pin connectors, not one big one.** The first version used a single 18-pin JST PUD. Now the whole board uses GH, and CAN and the encoders each have their own cable.
+- **Ground on two cables (S3).** STM32-8P-1 has a ground next to the 3.3 V, and STM32-8P-3 has one next to the SPI clock. STM32-8P-2 has none, so run that cable alongside STM32-8P-1.
+- **No capacitors on the rails (S6).** Left out on purpose. The decoupling goes at the sensor end.
+- **Both 3.3 V and 5 V on CAN (S2).** The transceiver boards take both. They make their own isolated supply for the bus side, and termination is on those boards and the ODrives.
+- **Signals on top, power on the bottom.** Signals are 0.25 mm, +3V3 and +5V are 0.5 mm, and ground fills the rest of both layers. Press `B` in KiCad to refill the ground after moving anything.
