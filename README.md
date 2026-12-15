@@ -160,3 +160,47 @@ None of these stop you from using the board, but they will save time later.
 - **No capacitors on the rails (S6).** Left out on purpose. The decoupling goes at the sensor end.
 - **Both 3.3 V and 5 V on CAN (S2).** The transceiver boards take both. They make their own isolated supply for the bus side, and termination is on those boards and the ODrives.
 - **Signals on top, power on the bottom.** Signals are 0.25 mm, +3V3 and +5V are 0.5 mm, and ground fills the rest of both layers. Press `B` in KiCad to refill the ground after moving anything.
+
+## Review (16 Dec 2026)
+
+Reviewed at commit `cda67fb`, against [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss) `docs/PINOUT.md` and `Appli/App/imu_bno085.c`. The schematic and the routing are good. Two things need doing before the boards are ordered: key the cables by pin count (S19), and add footprints for the SPI series resistors (S20).
+
+### What was checked
+
+- **Schematic:** the netlist matches the connector tables above exactly: 23 nets, no dangling labels, and every pin lands on the Nucleo pin the firmware uses.
+- **PCB:** checked by script, because KiCad wasn't available.
+  - Every net is fully routed, with no unconnected pads.
+  - The closest copper of different nets is 0.200 mm apart, which meets the 0.2 mm rule. Nothing overlaps.
+  - All copper is at least 1.05 mm from the board edge (the rule is 0.5 mm).
+  - No courtyards overlap, and every connector opens towards the board edge.
+- **Not checked:** KiCad's own ERC and DRC. Run both and commit the reports with the next change (S23).
+
+### IMU reset: correct as drawn
+
+RST runs from STM32-8P-1 pin 6 to IMU1 pin 2, which is PE3 on CN11 pin 47. That is the pin the firmware reserves for it. The board needs no pull-up: the firmware drives RST open-drain, only ever pulls it low, and relies on the breakout's own pull-up. While the STM32 is in reset, PE3 floats and the breakout holds RST high, so the IMU keeps running.
+
+Turning it on in the firmware (S9) takes more than setting `IMU_USE_RST_PIN` to 1. `imu_bno085.c` still names GPIOA / PA8 and sets the pin up as push-pull. Change it to GPIOE / `GPIO_PIN_3`, `GPIO_MODE_OUTPUT_OD`, and enable the GPIOE clock. CubeMX still sets PE3 up as `L_HEEL`, an input with pull-up. That is harmless: `imu_init()` runs after `contact_init()` and takes the pin over.
+
+The SCL/SDA net names can stay. The firmware's `PINOUT.md` uses the breakout's labels too.
+
+### Must fix before ordering
+
+- [ ] **S19: key the cables by pin count, not only by labels (extends S17).** Labels and colours fade, and a plug that fits will get used. Change the pin counts so the bad pairings in S17 can't mate:
+  - **SPI_LEFT1:** give it the same pinout as SPI_RIGHT1 (1 GND, 2 +3V3, 3 CLK, 4 MOSI, 5 MISO, 6 CS hip, 7 CS knee). Only pins 1–2 and 6–7 change. Swapping the two encoder cables then swaps legs, which S5's labels catch, instead of putting the encoder supplies on the chip-select lines.
+  - **STM32-8P-2:** drop CAN_3 and CAN_4, and make it a 6-pin GH: TX1, RX1, GND, TX2, RX2, GND. This keys it apart from the other two 8-pin cables, gives the CAN signals their own ground return, and settles S18.
+  - **IMU1:** make it a 6-pin GH, with pin 6 unconnected or GND, so the IMU cable can't go into a 5-pin CAN socket.
+  - **3V_OUT1 and 5V_OUT1:** make them 3-pin GH (GND, rail, GND), so a foot switch cable can't short a rail.
+- [ ] **S20: place the 33 Ω footprints on CLK and MOSI now (S8).** Put them next to STM32-8P-3, before CLK and MOSI split to the two legs, and fit 0 Ω to start. If they are added after the board is made, that corner has to be re-routed.
+
+### Should fix
+
+- [ ] **S21: keep copper away from the screw heads.** The holes are meant to be unconnected (S13), but the ground pour comes within 0.25 mm of each hole on both layers. An M3 head or standoff (about 5.5 mm across) then sits on ground copper, with only solder mask in between. Add a keepout about 3.5 mm in radius around H1–H4 on both layers.
+- [ ] **S22: silkscreen.** Add L and R next to CAN, FOOT and SPI (S5). Also show the R and C references: they are all hidden, and R1/R2 have to be found to leave them off (S4).
+- [ ] **S23: commit the ERC and DRC reports** with the next change.
+
+### Accepted
+
+- **S6:** no capacitors on the rails, because the decoupling goes at the sensor end. An empty 0805 footprint on each rail would cost nothing, if you want the option.
+- **S13:** mounting holes not connected to ground, once S21 is done.
+- **S15:** crossover CAN cables, as described under Making the cables.
+- **Connector names as references:** STM32-8P-1, CAN_1 and so on, instead of J1–J10. They double as the silkscreen labels.
