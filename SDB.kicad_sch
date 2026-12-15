@@ -3089,7 +3089,7 @@
 		(uuid "6f83e7d1-70a4-43ee-96af-c34bb04646c2")
 	)
 	(label "SCL"
-		(at 41.91 49.53 180)
+		(at 41.91 44.45 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3129,7 +3129,7 @@
 		(uuid "8589eeab-5611-4c10-ab19-7c9fadb4c123")
 	)
 	(label "GPIO1"
-		(at 41.91 52.07 180)
+		(at 41.91 54.61 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3139,7 +3139,7 @@
 		(uuid "86c51073-66c7-4e8b-bb4d-720e4697e7d5")
 	)
 	(label "RST"
-		(at 41.91 44.45 180)
+		(at 41.91 49.53 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3289,7 +3289,7 @@
 		(uuid "c81cd54a-9788-4225-a5e0-9bc73239c2b5")
 	)
 	(label "GPIO2"
-		(at 41.91 54.61 180)
+		(at 41.91 52.07 180)
 		(effects
 			(font
 				(size 1.27 1.27)
