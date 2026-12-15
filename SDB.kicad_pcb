@@ -89,7 +89,6 @@
 		)
 		(capping no)
 		(filling no)
-		(zone_defaults)
 		(pcbplotparams
 			(layerselection 0x00000000_00000000_55555555_5755f5ff)
 			(plot_on_all_layers_selection 0x00000000_00000000_00000000_00000000)
@@ -130,7 +129,7 @@
 	(footprint "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "0abdcef9-734e-4571-ae6a-8acdf62ad061")
-		(at 112.5 85.5 -90)
+		(at 111.75 88 -90)
 		(descr "JST GH series connector, SM05B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "CAN_1"
@@ -471,7 +470,7 @@
 			(uuid "20b7fc24-64c8-42b1-859e-c4ecdfad5b5b")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0.5 0 90)
 			(layer "F.Fab")
 			(uuid "1d401e43-ce53-4c96-93fd-e5fb73061288")
 			(effects
@@ -561,7 +560,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "14beeaea-f295-415f-98a9-fc5a15c7e1a1")
-		(at 152 82.5 90)
+		(at 149.025 84.4 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R3"
@@ -708,7 +707,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "1a948aca-d7b9-4b84-8826-7bde5e352f18")
-		(at 151.5 93)
+		(at 151.5 102)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R2"
@@ -855,13 +854,13 @@
 	(footprint "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "2dd250a2-9939-49d1-851f-900f5395a93d")
-		(at 147.5 98)
+		(at 149 108.5)
 		(descr "JST GH series connector, SM05B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "IMU1"
 			(at -0.5 -3.5 0)
 			(layer "F.SilkS")
-			(uuid "381ef5a6-f46e-4c63-80eb-5847b4a67b07")
+			(uuid "2c9a29f6-c49a-4ea5-8180-72931d97f585")
 			(effects
 				(font
 					(size 1 1)
@@ -869,11 +868,11 @@
 				)
 			)
 		)
-		(property "Value" "SM04B-GHS-TB"
+		(property "Value" "SM05B-GHS-TB"
 			(at 0 3.9 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "2c3bcf5b-f040-4154-94be-6899409c67b7")
+			(uuid "0bacb9d4-5d62-4085-a815-8e1b8a0d6a38")
 			(effects
 				(font
 					(size 1 1)
@@ -885,7 +884,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ae08a4a6-dfb1-4a0d-a988-d293d6ad1fbd")
+			(uuid "68b3f12f-555d-44ff-8a9b-3aa2d11f2232")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -896,7 +895,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "35d80eae-bc3c-4fdc-8537-e8e35bdafc85")
+			(uuid "a509af4f-08c5-4a13-9480-e1f530d9143c")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1275,7 +1274,7 @@
 	(footprint "Connector_JST:JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "34d39444-21c4-4cc0-b4f6-e572a2edeab0")
-		(at 169.5 98)
+		(at 173.25 108.25)
 		(descr "JST GH series connector, SM07B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "SPI_LEFT1"
@@ -1715,7 +1714,7 @@
 	(footprint "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "460989d2-6d66-4703-b81c-343e4aa822cc")
-		(at 134.5 97.5)
+		(at 135.25 108.5)
 		(descr "JST GH series connector, SM05B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "CAN_4"
@@ -2060,7 +2059,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "GND")
+			(net "/RX4")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "f04b6294-189d-424a-a00e-0f46583339ec")
@@ -2070,7 +2069,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+3V3")
+			(net "/TX4")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "541a8357-8ae1-4995-bfc9-79f2f269d88c")
@@ -2090,7 +2089,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/TX4")
+			(net "+3V3")
 			(pinfunction "Pin_4_4")
 			(pintype "passive")
 			(uuid "293526b2-29d4-44ec-bd67-d1012d801789")
@@ -2100,7 +2099,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/RX4")
+			(net "GND")
 			(pinfunction "Pin_5_5")
 			(pintype "passive")
 			(uuid "ae88281d-4265-4577-b2c7-454106e0d9ec")
@@ -2135,7 +2134,7 @@
 	(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "53791934-15b0-4a96-a7cf-821582bafdee")
-		(at 184.65 104.025 90)
+		(at 185.75 101.5 90)
 		(descr "JST GH series connector, SM02B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "3V_OUT1"
@@ -2525,7 +2524,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "582465b3-602d-404b-a252-0357bd75201c")
-		(at 169 83.5)
+		(at 166.725 84.4)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R5"
@@ -2672,7 +2671,7 @@
 	(footprint "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "6067cb86-d3eb-4ff1-8863-d9167e06962f")
-		(at 112.5 98 -90)
+		(at 111.75 99.25 -90)
 		(descr "JST GH series connector, SM05B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "CAN_2"
@@ -3103,13 +3102,13 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "61d86193-fed3-4b33-927b-a442794bb9ed")
-		(at 180.5 85)
+		(at 177.5 93.5)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R7"
 			(at 0 -1.65 0)
 			(layer "F.SilkS")
-			(uuid "9ae84f5c-c49c-4511-888e-70e8f8c5a087")
+			(uuid "50af94d7-e471-4b69-a97b-ca60fc7b3609")
 			(effects
 				(font
 					(size 1 1)
@@ -3121,7 +3120,7 @@
 			(at 0 1.65 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0df9bffd-9ac9-4a1c-aad2-0a79bcbae3df")
+			(uuid "b328ec1b-8860-4915-b263-b23e8158971c")
 			(effects
 				(font
 					(size 1 1)
@@ -3133,7 +3132,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "43b533bc-7c54-418a-be97-a7e1c1fa5bb6")
+			(uuid "e823b68c-ac38-4751-916e-72e96a791e83")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3144,7 +3143,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f7f60064-70dd-4458-b863-42c2e31f5451")
+			(uuid "4765adeb-5571-441f-92dd-6109cec41489")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3250,7 +3249,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "6bdf3fc5-6548-4034-9ea4-fe3fea099fdf")
-		(at 163.5 82.5 -90)
+		(at 159.5 84.4 -90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C2"
@@ -3397,7 +3396,7 @@
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "6fd30f5e-aa4d-4c19-9e8e-a7eafbd99d51")
-		(at 154.5 82.5 -90)
+		(at 151.525 84.4 -90)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
@@ -3544,7 +3543,7 @@
 	(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "71a7a524-b3d8-422d-85cc-e27370db7e3d")
-		(at 158 98)
+		(at 160.75 108.25)
 		(descr "JST GH series connector, SM02B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "5V_OUT1"
@@ -3931,10 +3930,129 @@
 			)
 		)
 	)
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "73c7f3dc-c25c-42eb-9113-725a761fad9d")
+		(at 186 108.75 90)
+		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
+		(tags "mountinghole M3")
+		(property "Reference" "H4"
+			(at 0 -4.15 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "eafb2af5-055d-460b-954f-e0c05ca92986")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 4.15 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b3e13222-3d66-4cb5-aa02-8fd020654e18")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fc14e70-65f8-4332-bfca-528496f67d93")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8576e595-e834-4577-8828-be836800de1b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/mounting_hole"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0a651a2d-671d-4e02-8b30-799dd07b11b3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "MountingHole*")
+		(path "/8dd79d44-cec3-406f-8f7e-ebe5e4929e5b")
+		(sheetname "/")
+		(sheetfile "SDB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "f1241ce9-b722-43fa-9f65-b31e0a5b5b5f")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "04b41518-0f2b-4cc9-9543-b29caf980b47")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "add862bf-b37b-4991-b519-88b2a495d7aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "51caaaf3-2cdd-4280-8d4d-6ab9327c153c")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "74f7a913-e44f-452e-b895-b2318b7cb1a5")
-		(at 123.275 77 180)
+		(at 123.275 78.75 180)
 		(descr "JST GH series connector, SM08B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "STM32-8P-2"
@@ -4384,7 +4502,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "75051974-8156-4b6f-a442-435bcb82df3b")
-		(at 183 82 -90)
+		(at 178.25 89.25 -90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R8"
@@ -4487,7 +4605,7 @@
 			(uuid "75e1c936-3a05-4572-b4c7-3db485b64364")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0.75 1 90)
 			(layer "F.Fab")
 			(uuid "d2dcfa42-f4d9-4867-bd2b-3abd939d195d")
 			(effects
@@ -4531,7 +4649,7 @@
 	(footprint "Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "77ecbd3d-d3ea-4620-a1cc-23cd77ae49a7")
-		(at 174.775 77.85 180)
+		(at 172.5 78.75 180)
 		(descr "JST GH series connector, SM08B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "STM32-8P-3"
@@ -4981,7 +5099,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "9a95eb0e-2e59-4622-b085-c61a729ec70e")
-		(at 147.5 93)
+		(at 147.5 102)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R1"
@@ -5125,10 +5243,129 @@
 			)
 		)
 	)
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "a68ca229-7afb-4660-b97a-8b8c70aa14bc")
+		(at 111.5 78.5 90)
+		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
+		(tags "mountinghole M3")
+		(property "Reference" "H1"
+			(at 0 -4.15 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "9ba9778a-86ed-4f84-95a9-01a30cac12c4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 4.15 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4288b7bd-8985-41e7-87e6-2c6000e14d57")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "247c65be-8216-4ef3-8bb2-ce619598ec9a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cc833c95-fc57-49d2-9163-ecd3b1e8925e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/mounting_hole"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0431788e-6da7-4577-aafb-44203d8fe98a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "MountingHole*")
+		(path "/e592a2f4-86d6-428c-a637-0baeab13d757")
+		(sheetname "/")
+		(sheetfile "SDB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "096e31bd-306f-4e12-883f-2e218ca7ed13")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "50a798f9-4aae-41bf-907e-723670e31b95")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "32ea0c13-0baa-4e85-aea2-89348d5c4a43")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "ef148435-eb8d-4954-9ca9-346236642997")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "a76d6685-2b1b-436b-a0b4-4f607cd56967")
-		(at 172 84.5 90)
+		(at 169.725 85.4 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R6"
@@ -5275,7 +5512,7 @@
 	(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "aa63e692-5ea5-4475-a9fd-70976a621656")
-		(at 153.475 76.85 180)
+		(at 150.5 78.75 180)
 		(descr "JST GH series connector, SM02B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "FOOT_1"
@@ -5662,10 +5899,129 @@
 			)
 		)
 	)
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "b4dd2d31-294c-4afc-a869-e3aedfdd7c50")
+		(at 186 78.5 90)
+		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
+		(tags "mountinghole M3")
+		(property "Reference" "H2"
+			(at 0 -4.15 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5f276bb8-06db-4417-bd14-b73865bdf223")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 4.15 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "90a4f92e-f184-4bc6-b465-a3d8178e6de2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "38f773fe-3bd0-404d-99eb-5a2a5155637f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb2b7cf9-84e9-4d6c-8460-17314c1924b0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/mounting_hole"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "bbc70131-70fe-401b-acaf-14cd5c563bc1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "MountingHole*")
+		(path "/9f800ec3-9920-4161-92eb-5a20c5273c6a")
+		(sheetname "/")
+		(sheetfile "SDB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "76b6a404-b985-432e-96f6-4d206047517c")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "03ce339a-0020-4f1c-8ab3-cb7a95bf9054")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "725836e5-a913-423a-93c3-cca8b9bdc48a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "b975e865-e548-4cae-96b6-d851b91f9f63")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Connector_JST:JST_GH_SM08B-GHS-TB_1x08-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "baee26ed-45c8-43c1-bc18-0269b85f288d")
-		(at 140 77 180)
+		(at 138.375 78.65 180)
 		(descr "JST GH series connector, SM08B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "STM32-8P-1"
@@ -6010,7 +6366,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(STM32-8P-1-Pin_1-Pad1)")
+			(net "GND")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "7dd4d331-5288-4cc2-b7c2-8ee5bedff374")
@@ -6115,7 +6471,7 @@
 	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
 		(layer "F.Cu")
 		(uuid "c7424f12-c335-4b97-82da-b6c131cc358f")
-		(at 161 82.5 90)
+		(at 157 84.4 90)
 		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R4"
@@ -6259,10 +6615,129 @@
 			)
 		)
 	)
+	(footprint "MountingHole:MountingHole_3.2mm_M3"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "db9e27d5-2420-459c-9ae3-b6ced36324ea")
+		(at 111.5 108.75 90)
+		(descr "Mounting Hole 3.2mm, M3, no annular, generated by kicad-footprint-generator mountinghole.py")
+		(tags "mountinghole M3")
+		(property "Reference" "H3"
+			(at 0 -4.15 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "5fee424b-d740-4aba-ab23-a636600f8b5c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 4.15 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5a7d73b-247e-4f99-8401-9713fdaf4eeb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52deec44-53ef-4500-bd95-2ca2bfd6b9df")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "50a0974a-250c-4a8f-bd05-bb8719bbbb3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/mounting_hole"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "35016344-16a2-4568-9b01-a844f48bf2be")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property ki_fp_filters "MountingHole*")
+		(path "/ab3f6030-6ef9-4592-9490-a5a814b30e00")
+		(sheetname "/")
+		(sheetfile "SDB.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins)
+			)
+		)
+		(attr exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.2 0)
+			(stroke
+				(width 0.15)
+				(type solid)
+			)
+			(fill no)
+			(layer "Cmts.User")
+			(uuid "518032e7-6ecc-455f-a24f-d12f5a1284f1")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 3.45 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "75b50b70-1504-4f67-b7e3-5be8710d393f")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "3ea02c53-c565-47da-aba8-f163ac8f90dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.2 3.2)
+			(drill 3.2)
+			(layers "*.Cu" "*.Mask")
+			(uuid "355f98fa-83a7-4690-853e-e6b496f8fdd2")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "Connector_JST:JST_GH_SM07B-GHS-TB_1x07-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "e5e76637-aa88-4096-92a9-d212fac1c766")
-		(at 183.65 93 90)
+		(at 185.75 90.75 90)
 		(descr "JST GH series connector, SM07B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "SPI_RIGHT1"
@@ -6702,7 +7177,7 @@
 	(footprint "Connector_JST:JST_GH_SM02B-GHS-TB_1x02-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "e78a81a4-e374-4035-8949-e9c77a83cc64")
-		(at 162.5 76.85 180)
+		(at 158.5 78.75 180)
 		(descr "JST GH series connector, SM02B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "FOOT_2"
@@ -7092,13 +7567,13 @@
 	(footprint "Connector_JST:JST_GH_SM05B-GHS-TB_1x05-1MP_P1.25mm_Horizontal"
 		(layer "F.Cu")
 		(uuid "e83def0a-c32d-4051-8dbb-525d296b814b")
-		(at 122 104.5)
+		(at 121.5 108.5)
 		(descr "JST GH series connector, SM05B-GHS-TB (http://www.jst-mfg.com/product/pdf/eng/eGH.pdf)")
 		(tags "connector JST GH horizontal")
 		(property "Reference" "CAN_3"
 			(at 0 -3.9 0)
 			(layer "F.SilkS")
-			(uuid "c79d4373-83ff-43e8-aab9-f9bee3d55e90")
+			(uuid "68b3a722-b877-4341-8293-13f407d26084")
 			(effects
 				(font
 					(size 1 1)
@@ -7110,7 +7585,7 @@
 			(at 0 3.9 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "00250976-0af2-4e7c-8c03-13615b653643")
+			(uuid "fea872b1-985b-4a90-bd89-33d7de3715b3")
 			(effects
 				(font
 					(size 1 1)
@@ -7122,7 +7597,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ee4c2616-c7f8-46d4-8628-10260864ae59")
+			(uuid "4b463f04-4a4e-42de-86fd-49d96d832564")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7133,7 +7608,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "eae9ae9a-7c17-4d3e-abe7-8aafd6304e1b")
+			(uuid "018bd8a6-4442-4dfb-a830-3436b8ad07ff")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7448,7 +7923,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "GND")
+			(net "/RX3")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(uuid "3bf86c91-516d-4b1d-90a1-ab683876f295")
@@ -7458,7 +7933,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "+3V3")
+			(net "/TX3")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(uuid "2e20c846-0c99-4a22-b751-213ede18ad24")
@@ -7478,7 +7953,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/TX3")
+			(net "+3V3")
 			(pinfunction "Pin_4_4")
 			(pintype "passive")
 			(uuid "5036e6ac-6956-408f-bf42-f01afc76e9f1")
@@ -7488,7 +7963,7 @@
 			(size 0.6 1.7)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/RX3")
+			(net "GND")
 			(pinfunction "Pin_5_5")
 			(pintype "passive")
 			(uuid "1f537c5d-09fe-4704-b8ab-7397da002112")
@@ -7521,9 +7996,8 @@
 		)
 	)
 	(gr_rect
-		(start 108 73.5)
-		(end 189.5 110)
-		(radius 1.5)
+		(start 108 75)
+		(end 189.5 112.25)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -7555,28 +8029,80 @@
 		(filled_polygon
 			(layer "B.Cu")
 			(pts
-				(xy 188.005394 74.000972) (xy 188.035721 74.003625) (xy 188.162755 74.014739) (xy 188.184035 74.018491)
-				(xy 188.301188 74.049882) (xy 188.331369 74.057969) (xy 188.351681 74.065362) (xy 188.489915 74.129822)
-				(xy 188.508633 74.140629) (xy 188.633582 74.228119) (xy 188.65014 74.242013) (xy 188.757986 74.349859)
-				(xy 188.77188 74.366417) (xy 188.85937 74.491366) (xy 188.870177 74.510084) (xy 188.934637 74.648318)
-				(xy 188.94203 74.66863) (xy 188.981507 74.815961) (xy 188.98526 74.837246) (xy 188.999028 74.994605)
-				(xy 188.9995 75.005413) (xy 188.9995 108.494586) (xy 188.999028 108.505394) (xy 188.98526 108.662753)
-				(xy 188.981507 108.684038) (xy 188.94203 108.831369) (xy 188.934637 108.851681) (xy 188.870177 108.989915)
-				(xy 188.85937 109.008633) (xy 188.77188 109.133582) (xy 188.757986 109.15014) (xy 188.65014 109.257986)
-				(xy 188.633582 109.27188) (xy 188.508633 109.35937) (xy 188.489915 109.370177) (xy 188.351681 109.434637)
-				(xy 188.331369 109.44203) (xy 188.184038 109.481507) (xy 188.162753 109.48526) (xy 188.005395 109.499028)
-				(xy 187.994587 109.4995) (xy 109.505413 109.4995) (xy 109.494605 109.499028) (xy 109.337246 109.48526)
-				(xy 109.315961 109.481507) (xy 109.16863 109.44203) (xy 109.148318 109.434637) (xy 109.010084 109.370177)
-				(xy 108.991366 109.35937) (xy 108.866417 109.27188) (xy 108.849859 109.257986) (xy 108.742013 109.15014)
-				(xy 108.728119 109.133582) (xy 108.640629 109.008633) (xy 108.629822 108.989915) (xy 108.565362 108.851681)
-				(xy 108.557969 108.831369) (xy 108.518492 108.684038) (xy 108.514739 108.662752) (xy 108.500972 108.505393)
-				(xy 108.5005 108.494586) (xy 108.5005 75.005413) (xy 108.500972 74.994606) (xy 108.506265 74.934108)
-				(xy 108.514739 74.837242) (xy 108.51849 74.815966) (xy 108.557969 74.668627) (xy 108.565362 74.648318)
-				(xy 108.629823 74.510081) (xy 108.640629 74.491366) (xy 108.728119 74.366417) (xy 108.742007 74.349865)
-				(xy 108.849865 74.242007) (xy 108.866417 74.228119) (xy 108.991366 74.140629) (xy 109.010081 74.129823)
-				(xy 109.14832 74.065361) (xy 109.168627 74.057969) (xy 109.315966 74.01849) (xy 109.337242 74.014739)
-				(xy 109.469885 74.003134) (xy 109.494606 74.000972) (xy 109.505413 74.0005) (xy 109.565892 74.0005)
-				(xy 187.934108 74.0005) (xy 187.994587 74.0005)
+				(xy 188.942539 75.520185) (xy 188.988294 75.572989) (xy 188.9995 75.6245) (xy 188.9995 111.6255)
+				(xy 188.979815 111.692539) (xy 188.927011 111.738294) (xy 188.8755 111.7495) (xy 108.6245 111.7495)
+				(xy 108.557461 111.729815) (xy 108.511706 111.677011) (xy 108.5005 111.6255) (xy 108.5005 108.628711)
+				(xy 109.6495 108.628711) (xy 109.6495 108.871288) (xy 109.681161 109.111785) (xy 109.743947 109.346104)
+				(xy 109.836773 109.570205) (xy 109.836776 109.570212) (xy 109.958064 109.780289) (xy 109.958066 109.780292)
+				(xy 109.958067 109.780293) (xy 110.105733 109.972736) (xy 110.105739 109.972743) (xy 110.277256 110.14426)
+				(xy 110.277262 110.144265) (xy 110.469711 110.291936) (xy 110.679788 110.413224) (xy 110.9039 110.506054)
+				(xy 111.138211 110.568838) (xy 111.318586 110.592584) (xy 111.378711 110.6005) (xy 111.378712 110.6005)
+				(xy 111.621289 110.6005) (xy 111.669388 110.594167) (xy 111.861789 110.568838) (xy 112.0961 110.506054)
+				(xy 112.320212 110.413224) (xy 112.530289 110.291936) (xy 112.722738 110.144265) (xy 112.894265 109.972738)
+				(xy 113.041936 109.780289) (xy 113.163224 109.570212) (xy 113.256054 109.3461) (xy 113.318838 109.111789)
+				(xy 113.3505 108.871288) (xy 113.3505 108.628712) (xy 113.3505 108.628711) (xy 184.1495 108.628711)
+				(xy 184.1495 108.871288) (xy 184.181161 109.111785) (xy 184.243947 109.346104) (xy 184.336773 109.570205)
+				(xy 184.336776 109.570212) (xy 184.458064 109.780289) (xy 184.458066 109.780292) (xy 184.458067 109.780293)
+				(xy 184.605733 109.972736) (xy 184.605739 109.972743) (xy 184.777256 110.14426) (xy 184.777262 110.144265)
+				(xy 184.969711 110.291936) (xy 185.179788 110.413224) (xy 185.4039 110.506054) (xy 185.638211 110.568838)
+				(xy 185.818586 110.592584) (xy 185.878711 110.6005) (xy 185.878712 110.6005) (xy 186.121289 110.6005)
+				(xy 186.169388 110.594167) (xy 186.361789 110.568838) (xy 186.5961 110.506054) (xy 186.820212 110.413224)
+				(xy 187.030289 110.291936) (xy 187.222738 110.144265) (xy 187.394265 109.972738) (xy 187.541936 109.780289)
+				(xy 187.663224 109.570212) (xy 187.756054 109.3461) (xy 187.818838 109.111789) (xy 187.8505 108.871288)
+				(xy 187.8505 108.628712) (xy 187.818838 108.388211) (xy 187.756054 108.1539) (xy 187.663224 107.929788)
+				(xy 187.541936 107.719711) (xy 187.394265 107.527262) (xy 187.39426 107.527256) (xy 187.222743 107.355739)
+				(xy 187.222736 107.355733) (xy 187.030293 107.208067) (xy 187.030292 107.208066) (xy 187.030289 107.208064)
+				(xy 186.820212 107.086776) (xy 186.820205 107.086773) (xy 186.596104 106.993947) (xy 186.361785 106.931161)
+				(xy 186.121289 106.8995) (xy 186.121288 106.8995) (xy 185.878712 106.8995) (xy 185.878711 106.8995)
+				(xy 185.638214 106.931161) (xy 185.403895 106.993947) (xy 185.179794 107.086773) (xy 185.179785 107.086777)
+				(xy 184.969706 107.208067) (xy 184.777263 107.355733) (xy 184.777256 107.355739) (xy 184.605739 107.527256)
+				(xy 184.605733 107.527263) (xy 184.458067 107.719706) (xy 184.336777 107.929785) (xy 184.336773 107.929794)
+				(xy 184.243947 108.153895) (xy 184.181161 108.388214) (xy 184.1495 108.628711) (xy 113.3505 108.628711)
+				(xy 113.318838 108.388211) (xy 113.256054 108.1539) (xy 113.163224 107.929788) (xy 113.041936 107.719711)
+				(xy 112.894265 107.527262) (xy 112.89426 107.527256) (xy 112.722743 107.355739) (xy 112.722736 107.355733)
+				(xy 112.530293 107.208067) (xy 112.530292 107.208066) (xy 112.530289 107.208064) (xy 112.320212 107.086776)
+				(xy 112.320205 107.086773) (xy 112.096104 106.993947) (xy 111.861785 106.931161) (xy 111.621289 106.8995)
+				(xy 111.621288 106.8995) (xy 111.378712 106.8995) (xy 111.378711 106.8995) (xy 111.138214 106.931161)
+				(xy 110.903895 106.993947) (xy 110.679794 107.086773) (xy 110.679785 107.086777) (xy 110.469706 107.208067)
+				(xy 110.277263 107.355733) (xy 110.277256 107.355739) (xy 110.105739 107.527256) (xy 110.105733 107.527263)
+				(xy 109.958067 107.719706) (xy 109.836777 107.929785) (xy 109.836773 107.929794) (xy 109.743947 108.153895)
+				(xy 109.681161 108.388214) (xy 109.6495 108.628711) (xy 108.5005 108.628711) (xy 108.5005 78.378711)
+				(xy 109.6495 78.378711) (xy 109.6495 78.621288) (xy 109.681161 78.861785) (xy 109.743947 79.096104)
+				(xy 109.836773 79.320205) (xy 109.836776 79.320212) (xy 109.958064 79.530289) (xy 109.958066 79.530292)
+				(xy 109.958067 79.530293) (xy 110.105733 79.722736) (xy 110.105739 79.722743) (xy 110.277256 79.89426)
+				(xy 110.277262 79.894265) (xy 110.469711 80.041936) (xy 110.679788 80.163224) (xy 110.9039 80.256054)
+				(xy 111.138211 80.318838) (xy 111.318586 80.342584) (xy 111.378711 80.3505) (xy 111.378712 80.3505)
+				(xy 111.621289 80.3505) (xy 111.669388 80.344167) (xy 111.861789 80.318838) (xy 112.0961 80.256054)
+				(xy 112.320212 80.163224) (xy 112.530289 80.041936) (xy 112.722738 79.894265) (xy 112.894265 79.722738)
+				(xy 113.041936 79.530289) (xy 113.163224 79.320212) (xy 113.256054 79.0961) (xy 113.318838 78.861789)
+				(xy 113.3505 78.621288) (xy 113.3505 78.378712) (xy 113.3505 78.378711) (xy 184.1495 78.378711)
+				(xy 184.1495 78.621288) (xy 184.181161 78.861785) (xy 184.243947 79.096104) (xy 184.336773 79.320205)
+				(xy 184.336776 79.320212) (xy 184.458064 79.530289) (xy 184.458066 79.530292) (xy 184.458067 79.530293)
+				(xy 184.605733 79.722736) (xy 184.605739 79.722743) (xy 184.777256 79.89426) (xy 184.777262 79.894265)
+				(xy 184.969711 80.041936) (xy 185.179788 80.163224) (xy 185.4039 80.256054) (xy 185.638211 80.318838)
+				(xy 185.818586 80.342584) (xy 185.878711 80.3505) (xy 185.878712 80.3505) (xy 186.121289 80.3505)
+				(xy 186.169388 80.344167) (xy 186.361789 80.318838) (xy 186.5961 80.256054) (xy 186.820212 80.163224)
+				(xy 187.030289 80.041936) (xy 187.222738 79.894265) (xy 187.394265 79.722738) (xy 187.541936 79.530289)
+				(xy 187.663224 79.320212) (xy 187.756054 79.0961) (xy 187.818838 78.861789) (xy 187.8505 78.621288)
+				(xy 187.8505 78.378712) (xy 187.818838 78.138211) (xy 187.756054 77.9039) (xy 187.663224 77.679788)
+				(xy 187.541936 77.469711) (xy 187.394265 77.277262) (xy 187.39426 77.277256) (xy 187.222743 77.105739)
+				(xy 187.222736 77.105733) (xy 187.030293 76.958067) (xy 187.030292 76.958066) (xy 187.030289 76.958064)
+				(xy 186.820212 76.836776) (xy 186.820205 76.836773) (xy 186.596104 76.743947) (xy 186.361785 76.681161)
+				(xy 186.121289 76.6495) (xy 186.121288 76.6495) (xy 185.878712 76.6495) (xy 185.878711 76.6495)
+				(xy 185.638214 76.681161) (xy 185.403895 76.743947) (xy 185.179794 76.836773) (xy 185.179785 76.836777)
+				(xy 184.969706 76.958067) (xy 184.777263 77.105733) (xy 184.777256 77.105739) (xy 184.605739 77.277256)
+				(xy 184.605733 77.277263) (xy 184.458067 77.469706) (xy 184.336777 77.679785) (xy 184.336773 77.679794)
+				(xy 184.243947 77.903895) (xy 184.181161 78.138214) (xy 184.1495 78.378711) (xy 113.3505 78.378711)
+				(xy 113.318838 78.138211) (xy 113.256054 77.9039) (xy 113.163224 77.679788) (xy 113.041936 77.469711)
+				(xy 112.894265 77.277262) (xy 112.89426 77.277256) (xy 112.722743 77.105739) (xy 112.722736 77.105733)
+				(xy 112.530293 76.958067) (xy 112.530292 76.958066) (xy 112.530289 76.958064) (xy 112.320212 76.836776)
+				(xy 112.320205 76.836773) (xy 112.096104 76.743947) (xy 111.861785 76.681161) (xy 111.621289 76.6495)
+				(xy 111.621288 76.6495) (xy 111.378712 76.6495) (xy 111.378711 76.6495) (xy 111.138214 76.681161)
+				(xy 110.903895 76.743947) (xy 110.679794 76.836773) (xy 110.679785 76.836777) (xy 110.469706 76.958067)
+				(xy 110.277263 77.105733) (xy 110.277256 77.105739) (xy 110.105739 77.277256) (xy 110.105733 77.277263)
+				(xy 109.958067 77.469706) (xy 109.836777 77.679785) (xy 109.836773 77.679794) (xy 109.743947 77.903895)
+				(xy 109.681161 78.138214) (xy 109.6495 78.378711) (xy 108.5005 78.378711) (xy 108.5005 75.6245)
+				(xy 108.520185 75.557461) (xy 108.572989 75.511706) (xy 108.6245 75.5005) (xy 188.8755 75.5005)
 			)
 		)
 	)
