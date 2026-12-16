@@ -34,8 +34,8 @@ Three 8-pin connectors, SM08B-GHS-TB. CN numbers are the Nucleo headers.
 | Pin | Net | STM32 pin | Nucleo header | Goes to |
 | --- | --- | --- | --- | --- |
 | 1 | +5V | 5V rail | CN8-9 | pin 3 on all CAN connectors, 5V_OUT1 pin 2 |
-| 2 | GPIO2 | PE4, right foot | CN11-48 | FOOT_2 pin 2 |
-| 3 | GPIO1 | PE2, left foot | CN11-46 | FOOT_1 pin 2 |
+| 2 | GPIO2 | PE4, right foot | CN11-48 | FOOT_2 pin 2, through R10 |
+| 3 | GPIO1 | PE2, left foot | CN11-46 | FOOT_1 pin 2, through R9 |
 | 4 | SCL | PD5, USART2_TX | CN9-6 | IMU1 pin 4 |
 | 5 | SDA | PD6, USART2_RX | CN9-4 | IMU1 pin 3 |
 | 6 | RST | PE3, IMU reset | CN11-47 | IMU1 pin 2 |
@@ -134,7 +134,7 @@ None of these stop you from using the board, but they will save time later.
 
 - [ ] **Mark left and right on the board (S5).** Swap two legs and nothing complains, you just get good-looking data from the wrong joint. An L or R on the silkscreen next to CAN, FOOT and SPI would stop that.
 - [ ] **Add 33 Ω on CLK and MOSI (S8).** Both lines split into two 0.5 m cables and run at 6.25 MHz, so ringing can clock an encoder twice. There is no footprint for the resistors yet. If the encoder parity errors climb, look here first, or lower the SPI clock.
-- [ ] **Protect the long wires (S7).** The encoder and foot cables run next to the motor cables and go straight to the STM32. A TVS array on each SPI connector and 1 kΩ in series with each foot switch line would cover it.
+- [ ] **Protect the long wires (S7).** The encoder and foot cables run next to the motor cables and go straight to the STM32. The foot switch lines now have 100 Ω in series (R9, R10). A TVS array on each SPI connector is still open.
 - [ ] **Clean up the IMU names (S4).** Rename SCL to `IMU_RX` and SDA to `IMU_TX`. R1 and R2 are I2C pull-ups and can be left off, UART doesn't need them.
 - [ ] **Turn on the IMU reset in firmware (S9).** The wire is there, but `IMU_USE_RST_PIN` is still 0. Set it to 1, with PE3 as open drain.
 
@@ -150,6 +150,7 @@ None of these stop you from using the board, but they will save time later.
 | R1, R2 | 4.7k | pull-ups on SCL and SDA |
 | R3, R4 | 10k | foot switch pull-ups |
 | C1, C2 | 100 nF | foot switch filters, about 1 ms with the 10k |
+| R9, R10 | 100 Ω | in series with the foot switches, so C1 and C2 discharge slowly and don't pull the STM32 pins below ground |
 | R5 to R8 | 10k | hold CS1 to CS4 high while the STM32 resets |
 | H1 to H4 | M3 | mounting holes, not connected to ground |
 
