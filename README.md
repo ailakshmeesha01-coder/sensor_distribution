@@ -205,3 +205,28 @@ The SCL/SDA net names can stay. The firmware's `PINOUT.md` uses the breakout's l
 - **S13:** mounting holes not connected to ground, once S21 is done.
 - **S15:** crossover CAN cables, as described under Making the cables.
 - **Connector names as references:** STM32-8P-1, CAN_1 and so on, instead of J1–J10. They double as the silkscreen labels.
+
+## Review (17 Dec 2026)
+
+Reviewed at commit `ed85c89`. The foot switch change is good, and the board is still clean. S20 is the one item left before ordering.
+
+### R9 and R10: accepted
+
+- **Placement is right:** switch → 100 Ω → filter capacitor and STM32 pin. A spike on the 0.7 m lead has to pass the 100 Ω before it reaches the 100 nF capacitor, which is better than the 1 kΩ at the pin first suggested in S7.
+- **Contact detection is unchanged:** a closed switch reads about 33 mV (100 Ω against the 10k pull-up), a clean 0.
+- **One correction to the reasoning:** discharging C1/C2 into a switch to ground can't take the pin below 0 V by itself. Ringing between the 0.7 m lead's inductance and the capacitor can, and the 100 Ω damps it. The change stays as it is.
+- This closes the foot-switch half of S7. The TVS diodes on the SPI connectors are still open.
+
+### Board re-check
+
+Every net is routed. The closest copper of different nets is still 0.200 mm, with nothing under the rule. Copper is still 1.05 mm from the edge, and R9/R10 sit next to their foot connectors.
+
+### Status of the 16 Dec items
+
+- **S19 (key the cables by pin count): dropped** by the lead. The labels and colours from S17 stay.
+- **S20: still needed before ordering.** Here is why:
+  - CLK (PB3) and MOSI (PD7) each leave one STM32 pin and split into two 0.5 m cables. The firmware drives them at `GPIO_SPEED_FREQ_HIGH`, which gives edges of a few nanoseconds. On a 0.5 m wire, that edge reflects from the far ends and from the split, and rings.
+  - If a ringing clock edge crosses the encoder's threshold twice, the encoder counts two clocks and the reading is corrupt. This shows up as climbing encoder parity-error counters.
+  - About 33 Ω in series at the driving end slows the edge slightly and absorbs the reflection. Put two 0805 footprints between STM32-8P-3 and the split and fit 0 Ω to start: the board then behaves exactly as now. If errors show up, swap in 33 Ω, with no new board.
+  - **Free first step in firmware:** lower PB3 and PD7 from `GPIO_SPEED_FREQ_HIGH` to `MEDIUM` or `LOW`. At 6.25 MHz the edges are still fast enough, and they ring much less. This doesn't replace the footprints.
+- **S21 (copper keepout around the mounting holes), S22 (silkscreen), S23 (ERC/DRC reports): still open.**
