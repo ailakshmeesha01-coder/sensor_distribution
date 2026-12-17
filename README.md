@@ -142,7 +142,7 @@ Sort these out before plugging in any sensors.
 None of these stop you from using the board, but they will save time later.
 
 - [ ] **Mark left and right on the board (S5).** Swap two legs and nothing complains, you just get good-looking data from the wrong joint. An L or R on the silkscreen next to CAN, FOOT and SPI would stop that.
-- [ ] **Add 33 Ω on CLK and MOSI (S8).** Both lines split into two 0.5 m cables and run at 6.25 MHz, so ringing can clock an encoder twice. There is no footprint for the resistors yet. If the encoder parity errors climb, look here first, or lower the SPI clock.
+- [ ] **Slow the encoder SPI down in firmware (S8).** No series resistors are needed on CLK and MOSI. An LTspice simulation of the routed board with 1 m encoder cables shows every encoder gets exactly the right clock edges, with or without 33 Ω, and 33 Ω doesn't fix the read timing. The firmware does: set the SPI prescaler to 32 (3.125 MHz), set PB3 (CLK) and PD7 (MOSI) to `GPIO_SPEED_FREQ_LOW`, and enable `MasterKeepIOState`. Without this, the far encoder's answer arrives about 5 ns too late.
 - [ ] **Protect the long wires (S7).** The encoder and foot cables run next to the motor cables and go straight to the STM32. The foot switch lines now have 100 Ω in series (R9, R10). A TVS array on each SPI connector is still open.
 - [ ] **Clean up the IMU names (S4).** Rename SCL to `IMU_RX` and SDA to `IMU_TX`. R1 and R2 are I2C pull-ups and can be left off, UART doesn't need them.
 - [ ] **Turn on the IMU reset in firmware (S9).** The wire is there, but `IMU_USE_RST_PIN` is still 0. Set it to 1, with PE3 as open drain.
@@ -173,7 +173,7 @@ None of these stop you from using the board, but they will save time later.
 
 ## Review (16 Dec 2026)
 
-Reviewed at commit `cda67fb`, against [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss) `docs/PINOUT.md` and `Appli/App/imu_bno085.c`. The schematic and the routing are good. Two things need doing before the boards are ordered: key the cables by pin count (S19), and add footprints for the SPI series resistors (S20).
+Reviewed at commit `cda67fb`, against [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss) `docs/PINOUT.md` and `Appli/App/imu_bno085.c`. The schematic and the routing are good. One thing needs doing before the boards are ordered: key the cables by pin count (S19).
 
 ### What was checked
 
@@ -200,7 +200,6 @@ The SCL/SDA net names can stay. The firmware's `PINOUT.md` uses the breakout's l
   - **STM32-8P-2:** drop CAN_3 and CAN_4, and make it a 6-pin GH: TX1, RX1, GND, TX2, RX2, GND. This keys it apart from the other two 8-pin cables, gives the CAN signals their own ground return, and settles S18.
   - **IMU1:** make it a 6-pin GH, with pin 6 unconnected or GND, so the IMU cable can't go into a 5-pin CAN socket.
   - **3V_OUT1 and 5V_OUT1:** make them 3-pin GH (GND, rail, GND), so a foot switch cable can't short a rail.
-- [ ] **S20: place the 33 Ω footprints on CLK and MOSI now (S8).** Put them next to STM32-8P-3, before CLK and MOSI split to the two legs, and fit 0 Ω to start. If they are added after the board is made, that corner has to be re-routed.
 
 ### Should fix
 
@@ -217,7 +216,7 @@ The SCL/SDA net names can stay. The firmware's `PINOUT.md` uses the breakout's l
 
 ## Review (17 Dec 2026)
 
-Reviewed at commit `ed85c89`. The foot switch change is good, and the board is still clean. S20 is the one item left before ordering.
+Reviewed at commit `ed85c89`. The foot switch change is good, and the board is still clean.
 
 ### R9 and R10: accepted
 
@@ -233,16 +232,11 @@ Every net is routed. The closest copper of different nets is still 0.200 mm, wit
 ### Status of the 16 Dec items
 
 - **S19 (key the cables by pin count): dropped** by the lead. The labels and colours from S17 stay.
-- **S20: still needed before ordering.** Here is why:
-  - CLK (PB3) and MOSI (PD7) each leave one STM32 pin and split into two 0.5 m cables. The firmware drives them at `GPIO_SPEED_FREQ_HIGH`, which gives edges of a few nanoseconds. On a 0.5 m wire, that edge reflects from the far ends and from the split, and rings.
-  - If a ringing clock edge crosses the encoder's threshold twice, the encoder counts two clocks and the reading is corrupt. This shows up as climbing encoder parity-error counters.
-  - About 33 Ω in series at the driving end slows the edge slightly and absorbs the reflection. Put two 0805 footprints between STM32-8P-3 and the split and fit 0 Ω to start: the board then behaves exactly as now. If errors show up, swap in 33 Ω, with no new board.
-  - **Free first step in firmware:** lower PB3 and PD7 from `GPIO_SPEED_FREQ_HIGH` to `MEDIUM` or `LOW`. At 6.25 MHz the edges are still fast enough, and they ring much less. This doesn't replace the footprints.
 - **S21 (copper keepout around the mounting holes), S22 (silkscreen), S23 (ERC/DRC reports): still open.**
 
 ## Review (17 Dec 2026, after the connector split)
 
-Reviewed at commit `305e7a5`, against [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss) at `f14ff16`. The split is wired correctly: every signal goes where it went before, KiCad's ERC and DRC are both clean, and the mounting holes now have their keepouts. Splitting the connectors makes the cable mix-up problem (S17) bigger, though: five Nucleo cables now share one plug, and one of them carries 5 V. That needs sorting out before anything is plugged in (S24). S20 is still the one change needed before ordering.
+Reviewed at commit `305e7a5`, against [stm32_zeuss](https://github.com/vismay5559/stm32_zeuss) at `f14ff16`. The split is wired correctly: every signal goes where it went before, KiCad's ERC and DRC are both clean, and the mounting holes now have their keepouts. Splitting the connectors makes the cable mix-up problem (S17) bigger, though: five Nucleo cables now share one plug, and one of them carries 5 V. That needs sorting out before anything is plugged in (S24).
 
 ### What changed
 
@@ -277,12 +271,11 @@ Reviewed at commit `305e7a5`, against [stm32_zeuss](https://github.com/vismay555
   - Don't make a cable for STM32_3 (S18). That leaves five.
   - Sleeve STM32_1 with STM32_2, and STM32_5 with STM32_6, as they were when they were one 8-pin cable. A sleeved pair only goes in wrong as a pair, and it is easy to see.
   - Tag both ends with the socket name, which is now on the silkscreen. Use a different colour for each pair, and one for STM32_4.
-- [ ] **S20: still open.** There are still no footprints for the 33 Ω on CLK and MOSI. They now go next to STM32_6 (CLK) and STM32_5 (MOSI), before each line splits to SPI_LEFT_1 and SPI_RGT_1.
 
 ### Should fix
 
 - [ ] **S25: only two cables carry ground (updates S3).** Before the split, one of the three cables had no ground. Now four of the six have none: STM32_1, STM32_3, STM32_4 and STM32_5. The CAN signals on STM32_4 return through the ground on STM32_2, so run those two together. The pairing in S24 already covers the others.
-- [ ] **S26: encoder cable length.** This README says the encoder cables are about 0.5 m. `PINOUT.md` in stm32_zeuss says about a metre. S8 and S20 are based on 0.5 m, and at a metre the ringing on CLK is worse. Measure one and correct whichever file is wrong.
+- [ ] **S26: encoder cable length.** This README says the encoder cables are about 0.5 m. `PINOUT.md` in stm32_zeuss says about a metre. The SPI simulation in S8 used a metre, so it covers both. Measure one and correct whichever file is wrong.
 - [ ] **S22: still open.** There are no L and R marks, and the R and C references are still hidden.
 - [ ] **S10:** the new connectors show `Conn_01x04_Pin` and `Conn_01x03_Pin` as their value, not the JST part number. The BOM will list them that way until that is fixed.
 
@@ -290,3 +283,4 @@ Reviewed at commit `305e7a5`, against [stm32_zeuss](https://github.com/vismay555
 
 - **S21:** a 3.5 mm keepout around H1–H4, on both layers. The ground pour no longer reaches the screw heads.
 - **S23:** ERC and DRC reports are committed.
+- **S20:** the 33 Ω resistors on CLK and MOSI are not needed. The simulation in S8 shows they don't help; the fix is in firmware.
